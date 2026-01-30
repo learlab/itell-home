@@ -4,7 +4,7 @@ export const blogPosts = [
     title: "Learning Saves Lives: Why we are reimagining workforce training",
     excerpt: 'Inspired by a preventable tragedy, iTELL uses AI to make vital training impossible to ignore, turning static manuals into engaging experiences that protect people and prevent accidents.',
     content: `
-      <b>Learning Saves Lives: Why we are reimagining workforce training</b><br>
+      <h1>Learning Saves Lives: Why we are reimagining workforce training</h1>
       <i>By Wesley Morris, iTELL Chief Executive Officer</i><br><br>
       Fifteen years ago, a conversation around a bonfire changed my life.<br><br>
       My cousin, a young Army lieutenant on leave from Iraq, was wrestling with a tragedy. 
@@ -62,7 +62,7 @@ export const blogPosts = [
     title: 'From Static Text to Living Stories: How Reading Learned to Talk',
     excerpt: 'A broken television led to a lifelong companionship with books and inspired the creation of iTELL, a platform designed to help all readers make texts come alive.',
     content: `
-    <b>From Static Text to Living Stories: How Reading Learned to Talk</b><br>
+    <h1>From Static Text to Living Stories: How Reading Learned to Talk</h1>
     <i>By Scott Crossley, iTELL Chief Innovation Officer</i><br><br>
     When I was three, the family television broke, and my parents decided not to replace it. 
     After that, all media came through the radio or through print. 
@@ -118,7 +118,7 @@ export const blogPosts = [
     title: 'Beyond Compliance',
     excerpt: 'How iTELL turns Training from a Cost Center into a Strategic Asset',
     content: `
-    <b>Beyond Compliance: How iTELL turns Training from a Cost Center into a Strategic Asset</b><br>
+    <h1>Beyond Compliance: How iTELL turns Training from a Cost Center into a Strategic Asset</h1>
     <i>By Wesley Morris, iTELL Chief Executive Officer</i><br><br>
     <p>In our <a href="/blog/itell-mission">first post</a>, I shared the personal story that ignited the mission for iTELL—a tragedy rooted in training materials that failed to communicate. That story underscores the <strong>human cost</strong> of ineffective training.</p>
 
@@ -211,5 +211,52 @@ export const blogPosts = [
     image: '/blog/ForgettingCurve.jpg',
     category: 'Theories of Reading',
     readTime: '20 min read',
+  },
+  {
+    id: 4,
+    title: 'The AI that Read your Manual',
+    excerpt: "How iTELL's Chatbot Stays Grounded in your Content",
+    content: `
+    <h1>The AI that Read your Manual: How iTELL's Chatbot Stays Grounded in your Content</h1>
+
+    <p><i>By Joon Suh Choi, Data Scientist</i></p>
+
+    <p>Large language models (LLMs) are trained on a vast amount of texts scraped from the internet, ranging from Shakespeare to subreddit drama. Newer models are trained on more and more data, giving them enough contextual data to compose poetry, fix bugs in codes, and debate whether cereal qualifies as soup.</p>
+
+    <p>But here's the catch: as these models grow smarter, they remain fundamentally limited by their training data. That knowledge is frozen at a point in time, lacking your company's specific procedures, your institution's custom curriculum, or the updates you made to your training materials just last week.</p>
+
+    <p>For organizations deploying training and educational content, this creates a critical gap. Your employees or students need help with <em>your materials</em> that are up-to-date, not generic knowledge. They need answers grounded in the specific manual they're reading, the standard operating procedure your company updated last month, or the compliance guidelines unique to your industry.</p>
+
+    <p>This is where Retrieval Augmented Generation (RAG) transforms AI from a powerful generalist into a focused learning companion.</p>
+
+    <h2>How iTELL Helps: RAG in Action</h2>
+
+    <p>iTELL's chatbot uses RAG to bridge this gap. Rather than relying solely on the model's pre-trained knowledge, RAG works like giving the AI its own helper that can instantly pull relevant passages from your actual materials before formulating a response.</p>
+
+    <h3>Here's how this works in iTELL:</h3>
+
+    <p><b>Grounded in Your Content.</b> When a learner asks a question, iTELL's chatbot doesn't just generate an answer from scratch. It first retrieves relevant sections from the specific textbook, training manual, or learning material the user is working with. Every response is anchored to your actual content, enhancing consistency with what learners are studying.</p>
+
+    <p><b>Always Current, Always Customized.</b> Because RAG pulls from the content library itself, updates to your materials are immediately reflected in the chatbot's responses. Revise a chapter? Update a procedure? The chatbot adapts automatically. This isn't just convenient - it's essential for industries where outdated information can be dangerous or costly.</p>
+
+    <p><b>Access to iTELL Documentation.</b> Beyond course content, the chatbot can also retrieve information from iTELL's own user guides and documentation. Learners who are confused about how to use a feature or interpret feedback can get immediate, accurate help without leaving their learning environment.</p>
+
+    <p><b>Guardrails Against Misuse.</b> iTELL's chatbot isn't just about what it can answer - it's also about what it won't answer. The system includes carefully designed prompting and safeguards to prevent cheating and other forms of misuse. It will help users understand concepts and navigate the platform, but it won't simply hand over answers to assessment questions or summaries that bypass the learning process.</p>
+
+    <p>The result is an AI learning companion that respects your curriculum, stays within appropriate boundaries, and provides help that's genuinely useful rather than generically plausible.</p>
+
+    <h2>From Powerful to Purposeful</h2>
+
+    <p>LLMs will continue to advance, becoming more capable and more impressive in their raw abilities. But for educational and training applications, raw capability isn't enough. What matters is <em>purposeful capability</em> - AI that serves specific learning goals, respects specific content, and operates within appropriate boundaries.</p>
+
+    <p>RAG is how we transform general-purpose AI into a learning tool that's both powerful and accountable. It's how we ensure that when a worker asks about safety procedures or a student struggles with a concept, the help they receive is accurate, relevant, and aligned with what they actually need to learn.</p>
+
+    <p><b>In education and training, the most advanced AI isn't the one with the biggest parameter count - it's the one that knows your content inside and out.</b> This is the difference between impressive technology and genuinely useful learning support.</p> 
+    `,
+    date: '2026-01-30',
+    slug: 'read-manual',
+    image: '/blog/rag.png',
+    category: 'AI',
+    readTime: '25 min read',
   },
 ]

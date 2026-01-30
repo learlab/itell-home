@@ -10,6 +10,10 @@ export const metadata: Metadata = {
   description: 'Read the latest insights and updates from iTELL',
 }
 
+const sortedPosts = [...blogPosts].sort((a, b) => 
+  new Date(b.date).getTime() - new Date(a.date).getTime()
+);
+
 export default function BlogPage() {
   return (
     <div className="min-h-screen bg-white">
@@ -27,8 +31,8 @@ export default function BlogPage() {
               Discover our latest insights on education technology and learning strategies
             </p>
           </div>
-          
-          <BlogCarousel posts={blogPosts} />
+
+          <BlogCarousel posts={sortedPosts} />
         </div>
       </section>
 
