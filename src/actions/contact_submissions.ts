@@ -1,15 +1,18 @@
 'use server'
 
-// import { db } from '@/db'
-import { contacts } from '@/db/schema'
-import { InferInsertModel } from 'drizzle-orm'
 import { Resend } from 'resend'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
-export async function createContactSubmission(
-  values: InferInsertModel<typeof contacts>,
-) {
+type ContactSubmission = {
+  firstName: string
+  lastName?: string | null
+  email: string
+  name: string
+  message: string
+}
+
+export async function createContactSubmission(values: ContactSubmission) {
   try {
     // Send email to your team
     await resend.emails.send({
