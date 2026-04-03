@@ -43,26 +43,23 @@ export default async function BlogPost({ params }: BlogPostProps) {
       <Header />
 
       <article className="py-16 md:py-24">
-        {/* Back to Blog — full width above the grid */}
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mb-8">
-            <Link
-              href="/blog"
-              className="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium transition-colors duration-150 ease group"
-            >
-              <svg className="w-4 h-4 mr-2 transition-transform duration-150 ease group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-              </svg>
-              Back to Blog
-            </Link>
-          </div>
-        </div>
-
         {/* Grid: content + TOC sidebar */}
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="lg:grid lg:grid-cols-[1fr_220px] lg:gap-12 xl:grid-cols-[1fr_250px]">
             {/* Main content */}
             <div className="mx-auto w-full max-w-3xl">
+              {/* Back to Blog */}
+              <div className="mb-8">
+                <Link
+                  href="/blog"
+                  className="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium transition-colors duration-150 ease group"
+                >
+                  <svg className="w-4 h-4 mr-2 transition-transform duration-150 ease group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                  </svg>
+                  Back to Blog
+                </Link>
+              </div>
               {/* Article Header */}
               <header className="mb-8">
                 <div className="flex items-center gap-3 text-sm text-gray-500 mb-4">
