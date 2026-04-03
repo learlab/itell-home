@@ -11,6 +11,7 @@ import {
 } from '@headlessui/react'
 import clsx from 'clsx'
 
+import { Newspaper, FlaskConical } from 'lucide-react'
 import { DemoButton } from './demo-button'
 import { Container } from '@/components/Container'
 import { Logo } from '@/components/Logo'
@@ -172,8 +173,8 @@ export function Header() {
               
               {/* Full pages - badge-like styling */}
               <div className="flex gap-x-4">
-                <NavLink href="/blog">📝 Blog</NavLink>
-                <NavLink href="/research">🔬 Research</NavLink>
+                <NavLink href="/blog" className="inline-flex items-center gap-1"><Newspaper className="size-4" /> Blog</NavLink>
+                <NavLink href="/research" className="inline-flex items-center gap-1"><FlaskConical className="size-4" /> Research</NavLink>
               </div>
             </div>
           </div>

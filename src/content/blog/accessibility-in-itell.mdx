@@ -1,0 +1,117 @@
+---
+title: "Building a Learning Platform That Works for Everyone"
+excerpt: "How we design iTELL's interactive learning features with accessibility at the core, from respecting motion preferences to making AI-powered exercises work with screen readers."
+date: 2026-04-02
+image: /blog/accessibility-in-itell/hero.jpg
+category: Engineering
+readTime: 12 min read
+---
+
+*By Qiushi Yan, Lead Developer*
+
+You're preparing for a state licensure exam. You open your study material and find an interactive fill-in-the-blank exercise. You tab into the first blank, type your answer, press Enter, and your cursor jumps to the next one. When you submit, a voice tells you how many you got right.
+
+Now imagine doing all of this with a screen reader, because you can't see the screen.
+
+Does it still work?
+
+That question drives a lot of what we do at iTELL. We build an AI-powered learning platform that turns static text into interactive learning experiences: quizzes, fill-in-the-blank exercises, AI tutoring, progress tracking. Those features are only useful if every learner can actually use them. An inaccessible quiz isn't an inconvenience. It's a wall between someone and their career.
+
+I'm not going to walk through every accessibility standard we follow. Instead, I want to show a few design decisions that matter to us and what they actually look like in code.
+
+## Respecting how you move
+
+Not everyone experiences motion the same way. Animations that feel smooth to one person can cause dizziness or nausea for another. Operating systems have had a "reduce motion" setting for years, and we think every web application should honor it.
+
+At the CSS level, we define animation duration tokens as custom properties. When a user has reduced motion enabled, we zero them all out:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --chunk-duration-fast: 0ms;
+    --chunk-duration-normal: 0ms;
+    --chunk-duration-slow: 0ms;
+  }
+}
+```
+
+Every component that uses these tokens automatically respects the preference. No extra code needed. But CSS only covers half of it. A lot of our interactive features (quiz feedback, content transitions, chatbot responses) run through JavaScript. For those, we use a `useReducedMotion()` hook that components check before triggering any animation.
+
+A good example is our theme toggle. Switching between light and dark mode normally uses the View Transitions API for a smooth crossfade. But before triggering it, we check:
+
+```tsx
+const prefersReduced = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (!document.startViewTransition || prefersReduced) {
+  setTheme(nextTheme);
+  return;
+}
+
+document.startViewTransition(() => setTheme(nextTheme));
+```
+
+If you prefer reduced motion, the theme just switches. No crossfade, no transition. Your preference, respected quietly.
+
+![Flowchart showing the reduced motion decision: user action branches on prefers-reduced-motion preference to either an instant change or an animated transition](/blog/accessibility-in-itell/reduced-motion-flowchart.jpg)
+
+## Making interactive learning work without a mouse
+
+Static text is inherently accessible. Screen readers have been reading paragraphs for decades. The hard part is interactive features. Our platform is built around activities: fill-in-the-blank exercises, quizzes, AI-generated questions, and a conversational tutoring chatbot called STAIRS. Each one needs to work entirely from a keyboard, and each one needs to tell assistive technology what's happening.
+
+Take our fill-in-the-blank (cloze) exercises. A learner reads a passage with certain words removed, then types the missing terms into input fields. Here's what we do:
+
+Pressing Enter in one blank moves focus to the next blank. After the last blank, Enter submits the form. No mouse required. When you submit, results are announced through an ARIA live region: *"3 of 5 blanks correct."* It's a `polite` announcement, meaning it waits for the screen reader to finish speaking before delivering the result. After submission, focus moves to the results section so keyboard users land right where the feedback is. If you retry, focus goes back to the first blank.
+
+```tsx
+<div aria-live="polite" aria-atomic="true" className="sr-only">
+  {`${correctCount} of ${results.length} blanks correct.`}
+</div>
+```
+
+For quizzes, each question is wrapped in a `role="group"` with `aria-labelledby` pointing to the question text. This way, screen readers don't just read a list of disconnected radio buttons. Users hear "Question 3: Which of the following..." followed by the answer choices.
+
+Our chatbot uses `aria-describedby` to link the input field to a description of what the AI tutor does, and live regions to announce responses as they arrive. When the AI finishes generating feedback on your summary, you hear about it right away. You don't have to go searching for new content on the page.
+
+![A fill-in-the-blank exercise in iTELL showing partially completed inputs with a progress indicator reading 4 of 10 filled](/blog/accessibility-in-itell/cloze-exercise.png)
+
+At the top of every page, before any content loads, there's a skip link:
+
+```tsx
+<a
+  href="#main-content"
+  className="fixed top-0 left-0 z-50 -translate-y-full
+    focus:translate-y-0 ..."
+>
+  Skip to main content
+</a>
+```
+
+It's invisible until you press Tab, then it slides into view. One more press and you're past the navigation, right at the learning material. Small thing. But if you navigate by keyboard every day, it saves hundreds of unnecessary tab presses.
+
+## The details that add up
+
+Accessibility is less about big architectural decisions and more about dozens of small choices. Here are a few we care about.
+
+Our checkboxes and radio buttons are visually 16 pixels, but their actual tap area is much larger. We use an invisible pseudo-element that extends the clickable zone to over 60 pixels. You don't need perfect aim to check a box.
+
+In iTELL, learners progress through content sequentially. You need to complete one section before the next one unlocks. Sighted users see a lock icon. Screen reader users hear: *"Locked. Complete previous lessons to unlock."* Same information, different channel.
+
+Our progress indicators carry `role="progressbar"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax`. A screen reader can tell you exactly how far along you are, not just that a colored bar exists somewhere on the page.
+
+Our breadcrumb navigation uses `aria-current="page"` on the active item and marks the visual separators as `aria-hidden="true"`. Screen readers announce the trail of pages without getting confused by decorative slashes.
+
+We use `<fieldset>` and `<legend>` for grouped inputs, `<label>` elements properly associated with their controls, and `role="alert"` on error messages so they're announced the moment validation fails.
+
+![Side-by-side comparison: the left panel shows a visual UI with chapter progress and a locked chapter, the right panel shows what a screen reader announces for the same content](/blog/accessibility-in-itell/screen-reader-comparison.jpg)
+
+## We're not done
+
+I'm not going to pretend we've solved accessibility. There's always more to find. New features bring new challenges. Browser behavior shifts. Standards evolve.
+
+What I can say is that we don't bolt accessibility on at the end. Every interactive element we build starts with the same questions: Can I reach this with a keyboard? Does a screen reader know what this is? Does it respect the user's motion preferences? Will it make sense without color?
+
+Simple questions. Answering them consistently, across every feature, in every release, is the hard part.
+
+We build a learning platform. If someone fails their licensure exam, it should be because the material was hard, not because the tool got in the way.
