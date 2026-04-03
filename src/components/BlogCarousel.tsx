@@ -7,7 +7,6 @@ import Image from 'next/image'
 import useEmblaCarousel from 'embla-carousel-react'
 
 interface BlogPost {
-  id: number
   title: string
   excerpt: string
   date: string
@@ -34,7 +33,7 @@ export default function BlogCarousel({ posts }: BlogCarouselProps) {
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([])
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
-  const [imageErrors, setImageErrors] = useState<Set<number>>(new Set())
+  const [imageErrors, setImageErrors] = useState<Set<string>>(new Set())
 
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi])
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi])
@@ -62,8 +61,8 @@ export default function BlogCarousel({ posts }: BlogCarouselProps) {
     }
   }, [emblaApi, onSelect])
 
-  const handleImageError = (postId: number) => {
-    setImageErrors(prev => new Set(prev).add(postId))
+  const handleImageError = (slug: string) => {
+    setImageErrors(prev => new Set(prev).add(slug))
   }
 
   return (
@@ -113,13 +112,13 @@ export default function BlogCarousel({ posts }: BlogCarouselProps) {
           <div className="flex touch-pan-y gap-6">
             {posts.map((post) => (
               <div
-                key={post.id}
+                key={post.slug}
                 className="flex-shrink-0 w-80 md:w-96 min-w-0 flex-[0_0_20rem] md:flex-[0_0_24rem] flex justify-center" // Added flex justify-center
               >
-                <article className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden h-full border border-gray-100 max-w-sm md:max-w-md">
+                <article className="group/card relative bg-white rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 overflow-hidden h-full border border-gray-100 max-w-sm md:max-w-md">
                   {/* Image Section - KEY FIX FOR IMAGE CENTERING */}
                   <div className="h-48 bg-gradient-to-br from-blue-50 to-slate-100 relative overflow-hidden">
-                    {imageErrors.has(post.id) ? (
+                    {imageErrors.has(post.slug) ? (
                       // Fallback UI - Centered
                       <div className="absolute inset-0 flex items-center justify-center">
                         <div className="text-slate-400 text-center">
@@ -138,7 +137,7 @@ export default function BlogCarousel({ posts }: BlogCarouselProps) {
                           fill
                           className="object-cover" // Changed from object-contain
                           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                          onError={() => handleImageError(post.id)}
+                          onError={() => handleImageError(post.slug)}
                           style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }}
                         />
                       </div>
@@ -162,25 +161,23 @@ export default function BlogCarousel({ posts }: BlogCarouselProps) {
                       {post.category}
                     </span>
                     
-                    <h3 className="text-xl font-bold text-gray-900 mb-3 overflow-hidden [display:-webkit-box] [-webkit-line-clamp:2] [-webkit-box-orient:vertical]">
-                      <Link href={`/blog/${post.slug}`} className="hover:text-blue-600 transition-colors">
+                    <h3 className="text-xl font-bold text-gray-900 group-hover/card:text-blue-600 transition-colors mb-3 overflow-hidden [display:-webkit-box] [-webkit-line-clamp:2] [-webkit-box-orient:vertical]">
+                      <Link href={`/blog/${post.slug}`}>
+                        <span className="absolute inset-0" />
                         {post.title}
                       </Link>
                     </h3>
-                    
+
                     <p className="text-gray-600 mb-4 overflow-hidden [display:-webkit-box] [-webkit-line-clamp:3] [-webkit-box-orient:vertical]">
                       {post.excerpt}
                     </p>
-                    
-                    <Link 
-                      href={`/blog/${post.slug}`}
-                      className="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium text-sm transition-colors group"
-                    >
+
+                    <span className="inline-flex items-center text-blue-600 font-medium text-sm group/link">
                       Read more
-                      <svg className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-4 h-4 ml-1 transition-transform group-hover/card:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                       </svg>
-                    </Link>
+                    </span>
                   </div>
                 </article>
               </div>

@@ -1,24 +1,20 @@
-// src/app/blog/page.tsx
 import { Metadata } from 'next'
 import { Header } from '@/components/Header'
-import { Footer } from '@/components/Footer' // Make sure you have a Footer component
+import { Footer } from '@/components/Footer'
 import BlogCarousel from '@/components/BlogCarousel'
-import { blogPosts } from '@/data/blogPosts';
+import { getAllPosts } from '@/lib/blog'
 
 export const metadata: Metadata = {
   title: 'Blog - iTELL',
   description: 'Read the latest insights and updates from iTELL',
 }
 
-const sortedPosts = [...blogPosts].sort((a, b) => 
-  new Date(b.date).getTime() - new Date(a.date).getTime()
-);
+export default async function BlogPage() {
+  const posts = await getAllPosts()
 
-export default function BlogPage() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
-      
 
       {/* Blog Carousel Section */}
       <section className="py-16 md:py-24">
@@ -32,7 +28,7 @@ export default function BlogPage() {
             </p>
           </div>
 
-          <BlogCarousel posts={sortedPosts} />
+          <BlogCarousel posts={posts} />
         </div>
       </section>
 
@@ -44,8 +40,8 @@ export default function BlogPage() {
               More From Our Blog
             </h2>
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {blogPosts.map((post) => (
-                <article key={post.id} className="flex flex-col items-start bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow p-6">
+              {posts.map((post) => (
+                <article key={post.slug} className="group relative flex flex-col items-start bg-white rounded-2xl shadow-sm p-6 transition-all duration-200 hover:shadow-md hover:-translate-y-1">
                   <div className="flex items-center gap-x-4 text-xs">
                     <time dateTime={post.date} className="text-gray-500">
                       {new Date(post.date).toLocaleDateString('en-US', {
@@ -57,8 +53,8 @@ export default function BlogPage() {
                     <span className="text-gray-500">•</span>
                     <span className="text-gray-500">{post.readTime}</span>
                   </div>
-                  <div className="group relative">
-                    <h3 className="mt-3 text-lg font-semibold leading-6 text-gray-900 group-hover:text-gray-600">
+                  <div>
+                    <h3 className="mt-3 text-lg font-semibold leading-6 text-gray-900 group-hover:text-blue-600 transition-colors">
                       <a href={`/blog/${post.slug}`}>
                         <span className="absolute inset-0" />
                         {post.title}
