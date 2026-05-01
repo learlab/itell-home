@@ -1,11 +1,11 @@
 ---
 title: "Privacy Policy"
-lastUpdated: "February 02, 2026"
+lastUpdated: "April 30, 2026"
 ---
 
 # iTELL Privacy Policy
 
-**Last updated: February 02, 2026**
+**Last updated: April 30, 2026**
 
 This Privacy Policy describes how **Edumonia, Inc.** ("**iTELL**," "**we**," "**us**," or "**our**") collects, uses, discloses, and safeguards information when you access or use the iTELL platform, including our web application, integrations, APIs, and related services or engage with our sales, marketing or other events (collectively, the "**Services**").
 
@@ -205,23 +205,31 @@ Customers retain control over whether AI-enabled features are activated within t
 
 ### Third-Party Infrastructure
 
-AI features may rely on secure cloud infrastructure providers under contractual confidentiality and security obligations. iTELL does not share data with third party providers who use that data for model training.
+Certain AI-enabled features rely on the Google Gemini API ("**Gemini API**") provided by Google LLC. iTELL uses the Gemini API for document understanding during content creation, conversational dialog within learning sessions, and the generation of vector embeddings used in retrieval-augmented generation.
+
+iTELL's use of the Gemini API is governed by Google's [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms#data-use-paid) (paid tier) and the [Data Processing Addendum for Products Where Google is a Data Processor](https://business.safety.google/processorterms/). Under those terms, Google does not use iTELL's prompts, files, or responses to train or improve its models. Google logs paid API traffic for a limited period solely for abuse detection and required legal disclosures.
+
+iTELL does not transmit learner identifiers or demographic attributes to the Gemini API. Requests carry only the content necessary to fulfill the requested operation (e.g., a learner's question and the relevant content chunk).
 
 ## 6. How We Share Information {#how-we-share-information}
 
 We may share personal information only in the following circumstances:
 
-### A. Service Providers
+### A. Service Providers and Sub-processors
 
-With vendors that support:
+We engage trusted vendors ("**sub-processors**") to support the operation of the Services. Each sub-processor is bound by contractual confidentiality and security obligations and may access personal information only as necessary to perform the services described below.
 
-- Hosting and infrastructure
-- Security monitoring
-- Analytics
-- Customer support
-- Payment processing (if applicable)
+| Sub-processor | Purpose | Region of Processing |
+|---|---|---|
+| **Google LLC** (Gemini API) | AI inference for document understanding, conversational dialog, and embedding generation. Governed by Google's paid Gemini API terms and Data Processing Addendum. Not used for model training. | United States |
+| **Vercel Inc.** | Hosting of the iTELL Content Management System (cms.itell.ai) and Learner Application (app.itell.ai). | United States |
+| **Supabase, Inc.** | Database hosting for content and session data. All access is performed server-side with row-level security enabled. | United States |
+| **Amazon Web Services, Inc.** | Hosting of the iTELL scoring API and supporting backend services. | United States |
+| **Modal Labs, Inc.** | GPU compute infrastructure for iTELL's in-house AI models, including scoring of learner-submitted work and cloze-item generation. The iTELL API does not receive learner identifiers. | United States |
 
-Access is limited to what is necessary to perform services.
+iTELL maintains current information regarding its sub-processors and may update this list from time to time as the Services evolve. We will use reasonable efforts to provide notice of material changes through this Privacy Policy or other appropriate means.
+
+In addition to the sub-processors listed above, iTELL may engage service providers in the following supporting categories: security monitoring, customer support, and (where applicable) payment processing. These providers process personal information only as necessary to perform the services for which they are engaged and under written agreements requiring appropriate confidentiality and security protections.
 
 ### B. Customer-Directed Sharing
 
