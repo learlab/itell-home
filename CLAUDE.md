@@ -4,12 +4,28 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This project is a Next.js 16 marketing website built with React 19, TypeScript, and Tailwind CSS v4. This site has two major modules
+This project is a Next.js 16 marketing website built with React 19, TypeScript, and Tailwind CSS v4. This site has two major modules:
 
 - `/`: the homepage showcases iTELL's AI-powered personalized text platform and includes static content
-
 - `/{volumeId}`: dynamic page rendering content from a Strapi CMS, still in early development
 
+## Development Commands
+
+```sh
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Type check
+npx tsc --noEmit
+```
+
+## Project Structure
 
 ### Database
 
@@ -52,7 +68,7 @@ Required in `.env`:
 
 ## Key Dependencies
 
-- **Next.js 16.0.1** - Latest App Router features
+- **Next.js 16.0.1** - App Router
 - **React 19.2.0** - Latest React version
 - **Drizzle ORM** - Type-safe PostgreSQL ORM
 - **Tailwind CSS v4** - Latest version with PostCSS integration
@@ -62,37 +78,28 @@ Required in `.env`:
 - **Zod** - Schema validation for CMS data
 - **Google Analytics** - Via `@next/third-parties/google`
 
-
-
 ## Important Notes
 
-- The CMS content is in markdown format and includes custom elements like `<i-question>` tags for interactive questions embedded in markdown, it's the responsibility of the page renderer to handle these correctly and transform them into react components using the `htmr` library
-
-- Page chunks support both `MD` and `MDX` fields - prefer `MD` when available
-
+- CMS content is in markdown format and includes custom elements like `<i-question>` tags; the page renderer transforms them into React components using the `htmr` library
+- Page chunks support both `MD` and `MDX` fields — prefer `MD` when available
 - Contact form submissions are both emailed and stored in the database
-
 - Blog and research data are currently hardcoded but structured to allow future CMS integration
 
 ## Code Structure
 
-Adopt a domain driven design, when developing features
+Adopt domain-driven design when developing features:
 
-- for business logic: use a folder under `src/features/<feature-name>`, create files such as
+- For business logic: `src/features/<feature-name>/`
   - `utils.ts` - utility functions
-  - `request.ts` - api calls related to the feature
-  - `schema.ts` - zod schema definitions
-  - ...
+  - `request.ts` - API calls related to the feature
+  - `schema.ts` - Zod schema definitions
 
-- for react components, use a folder under `src/components/<feature-name>/`
-## Coding conventions
+- For React components: `src/components/<feature-name>/`
 
-- Use `kebab-case` for file and folder names, use `PascalCase` for React components and `camelCase` for variables and functions
+## Coding Conventions
 
+- Use `kebab-case` for file and folder names, `PascalCase` for React components, `camelCase` for variables and functions
 - Avoid explicit return types unless necessary for complex types
-
-- Avoid use default exports, always use named exports
-
-- Only create essential comments before function declarations or complex logic, document the intention rather than the implementation
-
-- Avoid `any` types, if you are unsure about how to type something, ask for help
+- Prefer named exports over default exports
+- Only add comments when the *why* is non-obvious — document intention, not implementation
+- Avoid `any` types; ask for help if unsure how to type something
