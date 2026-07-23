@@ -11,7 +11,7 @@ export function DemoButton({ text = 'Try iTELL' }: { text?: string }) {
       className="h-fit border-4 transition-all duration-200 ease-out hover:scale-105 hover:shadow-md"
     >
       <Link
-        href={'https://demo.itell.ai'}
+        href={'https://app.itell.ai/explore'}
         target="_blank"
         rel="noopener noreferrer"
         className="flex h-fit items-center px-2 py-3 lg:text-lg xl:text-xl"
