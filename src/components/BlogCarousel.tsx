@@ -130,17 +130,14 @@ export default function BlogCarousel({ posts }: BlogCarouselProps) {
                       </div>
                     ) : (
                       // Actual Image - Changed to object-cover and added positioning
-                      <div className="relative w-full h-full flex items-center justify-center">
-                        <Image
-                          src={post.image}
-                          alt={post.title}
-                          fill
-                          className="object-cover" // Changed from object-contain
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                          onError={() => handleImageError(post.slug)}
-                          style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }}
-                        />
-                      </div>
+                      <Image
+                        src={post.image}
+                        alt={post.title}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        onError={() => handleImageError(post.slug)}
+                      />
                     )}
                   </div>
                   
