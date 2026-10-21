@@ -1,6 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import type { ComponentType } from 'react'
+import sharp from 'sharp'
 import { getHeadings } from '@/lib/cms/headings'
 
 export type BlogPostMeta = {
@@ -33,6 +34,14 @@ export async function getPost(slug: string): Promise<BlogPost> {
     slug,
     ...frontmatter,
   }
+}
+
+// Reads intrinsic dimensions of an image in /public so it can render at its natural aspect ratio
+export async function getImageSize(publicPath: string) {
+  const { width, height } = await sharp(
+    path.join(process.cwd(), 'public', publicPath),
+  ).metadata()
+  return { width: width ?? 1200, height: height ?? 675 }
 }
 
 export function getPostHeadings(slug: string) {

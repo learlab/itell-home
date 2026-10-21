@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { BlogToc } from '@/components/blog-toc'
-import { getAllSlugs, getPost, getPostHeadings } from '@/lib/blog'
+import { getAllSlugs, getImageSize, getPost, getPostHeadings } from '@/lib/blog'
 
 interface BlogPostProps {
   params: Promise<{ slug: string }>
@@ -37,6 +37,7 @@ export default async function BlogPost({ params }: BlogPostProps) {
 
   const { Content } = post
   const headings = getPostHeadings(slug)
+  const imageSize = await getImageSize(post.image)
 
   return (
     <div className="min-h-screen bg-white">
@@ -84,17 +85,15 @@ export default async function BlogPost({ params }: BlogPostProps) {
               </header>
 
               {/* Article Image */}
-              <div className="mb-8 rounded-2xl overflow-hidden bg-gradient-to-br from-blue-50 to-slate-100 flex justify-center items-center py-8">
-                <div className="relative w-full max-w-3xl h-80">
-                  <Image
-                    src={post.image}
-                    alt={post.title}
-                    fill
-                    className="object-scale-down"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 70vw"
-                  />
-                </div>
-              </div>
+              <Image
+                src={post.image}
+                alt={post.title}
+                width={imageSize.width}
+                height={imageSize.height}
+                priority
+                className="mb-8 w-full h-auto rounded-2xl"
+                sizes="(max-width: 768px) 100vw, 768px"
+              />
 
               {/* Article Content */}
               <div className="prose prose-lg max-w-none prose-p:my-6 prose-p:leading-7 prose-headings:[scroll-margin-top:6rem] mb-12">
