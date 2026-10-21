@@ -10,6 +10,7 @@ const withMDX = createMDX({
     remarkPlugins: [
       'remark-frontmatter',
       ['remark-mdx-frontmatter', { name: 'frontmatter' }],
+      'remark-gfm',
     ],
     rehypePlugins: ['rehype-slug'],
   },
